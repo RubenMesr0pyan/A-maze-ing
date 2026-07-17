@@ -1,0 +1,6 @@
+width=20
+height=10
+entry=0,0
+exit=19,9
+perfect=True
+OUTPUT_FILE=maze.txt
