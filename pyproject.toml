@@ -1,0 +1,27 @@
+[build-system]
+requires = ["setuptools>=61.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+# Имя изменено на mazegen в соответствии с требованиями Главы VI
+name = "mazegen" 
+version = "1.0.0"
+description = "A reusable maze generator module for the A-Maze-ing project."
+authors = [
+    {name = "Ruben Mesropyan"},
+    {name = "gogalsty"}
+]
+readme = "README.md"
+requires-python = ">=3.10"
+license = {file = "LICENSE.md"}
+dependencies = [
+    "pydantic>=2.0",
+]
+classifiers = [
+    "Programming Language :: Python :: 3",
+    "License :: OSI Approved :: MIT License",
+    "Operating System :: OS Independent",
+]
+
+[tool.setuptools]
+py-modules = ["maze_generator"]
