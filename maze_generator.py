@@ -149,11 +149,11 @@ class Maze:
         }
         if not self.config.perfect:
             protected.update({
-            (0, 0),
-            (w - 1, 0),
-            (0, h - 1),
-            (w - 1, h - 1),
-            (w // 2, h // 2),
+                (0, 0),
+                (w - 1, 0),
+                (0, h - 1),
+                (w - 1, h - 1),
+                (w // 2, h // 2),
             })
         cells -= protected
         return cells

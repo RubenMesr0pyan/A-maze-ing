@@ -3,7 +3,6 @@ Configuration parser module for the A-Maze-ing project.
 Reads and validates the maze configuration file using Pydantic.
 """
 import os
-from typing import Tuple, Self
 from pydantic import BaseModel, Field, field_validator, model_validator
 
 
@@ -13,8 +12,8 @@ class MazeConfig(BaseModel):
     """
     width: int = Field(..., gt=2, description="Maze width (number of cells)")
     height: int = Field(..., gt=2, description="Maze height (number of cells)")
-    entry: Tuple[int, int] = Field(..., description="Entry coordinates (x,y)")
-    exit: Tuple[int, int] = Field(..., description="Exit coordinates (x,y)")
+    entry: tuple[int, int] = Field(..., description="Entry coordinates (x,y)")
+    exit: tuple[int, int] = Field(..., description="Exit coordinates (x,y)")
     output_file: str = Field(..., min_length=1, description="Output filename")
     perfect: bool = Field(False, description="Is the maze perfect (no loops)?")
     seed: int | None = Field(None, description="RNG seed for reproducibility")
@@ -22,24 +21,26 @@ class MazeConfig(BaseModel):
         "extra": "ignore"
     }
 
-    @model_validator(mode='after')
-    def validate_coordinates(self) -> Self:
+    @model_validator(mode="after")
+    def validate_coordinates(self) -> "MazeConfig":
         for name in ["entry", "exit"]:
             x, y = getattr(self, name)
             if not (0 <= x < self.width and 0 <= y < self.height):
-                raise ValueError(f"{name} ({x},{y}) is out of bounds! "
-                                 f"Maze size is {self.width}x{self.height}")
+                raise ValueError(
+                    f"{name} ({x},{y}) is out of bounds! "
+                    f"Maze size is {self.width}x{self.height}"
+                )
             if self.entry == self.exit:
                 raise ValueError(
-                    f"Entry {
-                        self.entry} and Exit {
-                        self.exit} cannot be the same point!")
+                    f"Entry {self.entry} and Exit {self.exit}"
+                    f"cannot be the same point!"
+                )
         return self
 
     @field_validator("entry", "exit", mode="before")
     @classmethod
     def parse_coordinates(
-            cls, value: str | Tuple[int, int]) -> Tuple[int, int]:
+            cls, value: str | tuple[int, int]) -> tuple[int, int]:
         """
         Parses a coordinate string into a tuple of integers.
 

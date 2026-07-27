@@ -4,7 +4,7 @@ FLAKE8  := flake8
 MYPY    := mypy
 
 MAIN    := a_maze_ing.py
-SRC     := $(MAIN) maze_generator.py config.py display.py
+SRC     := $(MAIN) maze_generator.py config.py display2.py
 CONFIG  := config.txt
 PACKAGE := mazegen
 

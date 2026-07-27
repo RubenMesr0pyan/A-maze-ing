@@ -168,8 +168,9 @@ def run_interactive(maze: Any, algo: str) -> None:
         elif choice == "3":
             colour_index += 1
         elif choice == "4":
-            # Переключаем алгоритм между backtracker и prim
-            current_algo = "prim" if current_algo == "backtracker" else "backtracker"
+            current_algo = (
+                "prim" if current_algo == "backtracker" else "backtracker"
+            )
             maze.generate(current_algo)
             maze.save_output()
         elif choice == "5":
